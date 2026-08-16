@@ -1,92 +1,177 @@
 [
   {
-    "id": "linux",
-    "name": "Linux",
-    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
-    "visible": true
-  },
-  {
     "id": "aws",
     "name": "AWS",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
+    "category": "Cloud",
     "visible": true
   },
   {
     "id": "gcp",
     "name": "GCP",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg",
+    "category": "Cloud",
+    "visible": true
+  },
+  {
+    "id": "azure",
+    "name": "Azure",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg",
+    "category": "Cloud",
+    "visible": true
+  },
+  {
+    "id": "hetzner",
+    "name": "Hetzner",
+    "icon": "https://cdn.simpleicons.org/hetzner/D50C2D",
+    "category": "Cloud",
     "visible": true
   },
   {
     "id": "docker",
     "name": "Docker",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+    "category": "Orchestration",
     "visible": true
   },
   {
     "id": "kubernetes",
     "name": "Kubernetes",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg",
+    "category": "Orchestration",
     "visible": true
   },
   {
     "id": "helm",
     "name": "Helm",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/helm/helm-original.svg",
+    "category": "Orchestration",
+    "visible": true
+  },
+  {
+    "id": "argocd",
+    "name": "ArgoCD",
+    "icon": "https://cdn.simpleicons.org/argo/EF7B4D",
+    "category": "Orchestration",
     "visible": true
   },
   {
     "id": "terraform",
     "name": "Terraform",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg",
+    "category": "IaC / CI",
     "visible": true
   },
   {
-    "id": "python",
-    "name": "Python",
-    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-    "visible": true
-  },
-  {
-    "id": "bash",
-    "name": "Bash",
-    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg",
-    "visible": true
-  },
-  {
-    "id": "git",
-    "name": "Git",
-    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-    "visible": true
-  },
-  {
-    "id": "github",
-    "name": "GitHub",
-    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+    "id": "ansible",
+    "name": "Ansible",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ansible/ansible-original.svg",
+    "category": "IaC / CI",
     "visible": true
   },
   {
     "id": "githubactions",
     "name": "GitHub Actions",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg",
+    "category": "IaC / CI",
+    "visible": true
+  },
+  {
+    "id": "gitlab",
+    "name": "GitLab CI",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg",
+    "category": "IaC / CI",
     "visible": true
   },
   {
     "id": "jenkins",
     "name": "Jenkins",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg",
+    "category": "IaC / CI",
+    "visible": true
+  },
+  {
+    "id": "git",
+    "name": "Git",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+    "category": "IaC / CI",
+    "visible": true
+  },
+  {
+    "id": "linux",
+    "name": "Linux",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
+    "category": "Languages",
+    "visible": true
+  },
+  {
+    "id": "python",
+    "name": "Python",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+    "category": "Languages",
+    "visible": true
+  },
+  {
+    "id": "bash",
+    "name": "Bash",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg",
+    "category": "Languages",
+    "visible": true
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+    "category": "Data",
+    "visible": true
+  },
+  {
+    "id": "redis",
+    "name": "Redis",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
+    "category": "Data",
+    "visible": true
+  },
+  {
+    "id": "kafka",
+    "name": "Kafka",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/apachekafka/apachekafka-original.svg",
+    "category": "Data",
+    "visible": true
+  },
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+    "category": "Data",
+    "visible": true
+  },
+  {
+    "id": "clickhouse",
+    "name": "ClickHouse",
+    "icon": "https://cdn.simpleicons.org/clickhouse/FFCC01",
+    "category": "Data",
+    "visible": true
+  },
+  {
+    "id": "datadog",
+    "name": "Datadog",
+    "icon": "https://cdn.simpleicons.org/datadog/632CA6",
+    "category": "Observability",
     "visible": true
   },
   {
     "id": "prometheus",
     "name": "Prometheus",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prometheus/prometheus-original.svg",
+    "category": "Observability",
     "visible": true
   },
   {
     "id": "grafana",
     "name": "Grafana",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/grafana/grafana-original.svg",
+    "category": "Observability",
     "visible": true
   }
 ]

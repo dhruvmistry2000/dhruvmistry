@@ -1,26 +1,12 @@
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: { DEFAULT: '#0a0a0f', navy: '#0d1117' },
-                        accent: { green: '#00ff88', cyan: '#00d4ff' }
-                    },
-                    fontFamily: {
-                        mono: ['HackNerdFont', 'Courier New', 'monospace'],
-                        sans: ['HackNerdFont', 'Courier New', 'monospace']
-                    }
-                }
-            }
-        }
-
         // Typewriter effect
-        const roles = ['DevOps Engineer', 'kubectl Enthusiast', 'Cloud Infrastructure Builder', 'Linux Tinkerer', 'Containerization Nerd', 'Hardware Hobbyist','Open Source Contributor','AI Explorer'];
+        const roles = ['DevOps Engineer', 'kubectl Enthusiast', 'Cloud Infrastructure Builder', 'GitOps & ArgoCD', 'Linux Tinkerer', 'Containerization Nerd', 'Open Source Contributor'];
         let roleIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
         const typewriterEl = document.getElementById('typewriter');
 
         function typeWriter() {
+            if (!typewriterEl) return;
             const current = roles[roleIndex];
             if (isDeleting) {
                 typewriterEl.textContent = current.substring(0, charIndex - 1);
@@ -46,122 +32,73 @@
         const menuBtn = document.getElementById('mobile-menu-btn');
         const menuClose = document.getElementById('mobile-menu-close');
         const mobileMenu = document.getElementById('mobile-menu');
-        const menuLinks = mobileMenu.querySelectorAll('a');
-
         const menuOverlay = document.getElementById('mobile-menu-overlay');
+
         function closeMenu() {
+            if (!mobileMenu || !menuOverlay) return;
             mobileMenu.classList.remove('open');
             menuOverlay.classList.remove('open');
         }
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.add('open');
-            menuOverlay.classList.add('open');
-        });
-        menuClose.addEventListener('click', closeMenu);
-        menuOverlay.addEventListener('click', closeMenu);
-        menuLinks.forEach(link => link.addEventListener('click', closeMenu));
+        if (menuBtn && mobileMenu && menuOverlay) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.add('open');
+                menuOverlay.classList.add('open');
+            });
+            if (menuClose) menuClose.addEventListener('click', closeMenu);
+            menuOverlay.addEventListener('click', closeMenu);
+            mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+        }
 
         let revealObserver = null;
 
-        function initBgIcons() {
-            const icons = [
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prometheus/prometheus-original.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
-                'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/helm/helm-original.svg',
-            ];
-
-            const container = document.querySelector('.hero-bg-icons');
-            if (!container) return;
-
-            icons.forEach((src, i) => {
-                const img = document.createElement('img');
-                img.src = src;
-                img.alt = '';
-                img.draggable = false;
-
-                const top  = Math.random() * 90;   // 0–90% vertically
-                const left = Math.random() * 95;   // 0–95% horizontally
-
-                const size = 48 + Math.floor(Math.random() * 32); // 48px–80px
-
-                const duration = 18 + Math.floor(Math.random() * 20); // 18s–38s
-                const delay    = -(Math.floor(Math.random() * 20));   // negative delay = starts mid-cycle
-
-                img.style.cssText = `
-      position: absolute;
-      top: ${top}%;
-      left: ${left}%;
-      width: ${size}px;
-      height: ${size}px;
-      opacity: 0.045;
-      filter: grayscale(100%);
-      animation: bgIconSpin ${duration}s linear ${delay}s infinite;
-      pointer-events: none;
-      user-select: none;
-    `;
-
-                container.appendChild(img);
-            });
-        }
-
-        // Projects (dynamic from data/projects.json)
-        function buildProjectCard(p) {
-            const primaryUrl = (p.links && (p.links.dockerhub || p.links.github)) || '#';
-            const hasDockerhub = p.links && p.links.dockerhub;
-            const tagsHtml = (p.tags || []).map(t => `<span class="text-xs font-mono text-[#00ff88]">${escapeHtml(t)}</span>`).join('');
-            const cardClasses = 'project-card glass-card rounded-xl overflow-hidden reveal';
-            if (hasDockerhub) {
-                return `<article class="${cardClasses}">
-                    <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="block">
-                        <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-48 object-cover">
-                        <div class="p-5">
-                            <div class="flex flex-wrap gap-2 mb-2">${tagsHtml}</div>
-                            <h3 class="font-mono font-bold text-white text-lg mb-2">${escapeHtml(p.title)}</h3>
-                            <p class="text-gray-400 text-sm mb-4">${escapeHtml(p.description)}</p>
-                        </div>
-                    </a>
-                    <div class="px-5 pb-5 flex gap-3">
-                        <a href="${escapeHtml(p.links.dockerhub)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#00ff88] transition-colors" title="Docker Hub"><i class="fab fa-docker text-[#00ff88]"></i></a>
-                        <a href="${escapeHtml(p.links.github)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#00ff88] transition-colors" title="GitHub"><i class="fab fa-github text-[#00ff88]"></i></a>
-                    </div>
-                </article>`;
-            }
-            return `<article class="${cardClasses}">
-                <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="block">
-                    <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="w-full h-48 object-cover">
-                    <div class="p-5">
-                        <div class="flex flex-wrap gap-2 mb-2">${tagsHtml}</div>
-                        <h3 class="font-mono font-bold text-white text-lg mb-2">${escapeHtml(p.title)}</h3>
-                        <p class="text-gray-400 text-sm mb-4">${escapeHtml(p.description)}</p>
-                        <div class="flex gap-3"><i class="fab fa-github text-[#00ff88]"></i></div>
-                    </div>
-                </a>
-            </article>`;
-        }
         function escapeHtml(str) {
             if (!str) return '';
             const div = document.createElement('div');
             div.textContent = str;
             return div.innerHTML;
         }
+
+        function projectLinksHtml(p) {
+            const links = [];
+            if (p.links && p.links.dockerhub) {
+                links.push(`<a href="${escapeHtml(p.links.dockerhub)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#00ff88] transition-colors" title="Docker Hub"><i class="fab fa-docker"></i></a>`);
+            }
+            if (p.links && p.links.github) {
+                links.push(`<a href="${escapeHtml(p.links.github)}" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-[#00ff88] transition-colors" title="GitHub"><i class="fab fa-github"></i></a>`);
+            }
+            return links.length ? `<div class="flex gap-3">${links.join('')}</div>` : '';
+        }
+
+        function buildProjectCard(p, isFeatured) {
+            const primaryUrl = (p.links && (p.links.github || p.links.dockerhub)) || '#';
+            const tagsHtml = (p.tags || []).map(t => `<span class="project-tag">${escapeHtml(t)}</span>`).join('');
+            const featuredClass = isFeatured ? ' project-card--featured' : '';
+            const badge = isFeatured ? '<span class="featured-badge">Featured</span>' : '';
+            const imgClass = isFeatured ? 'w-full h-full object-cover min-h-[220px]' : 'w-full h-48 object-cover';
+
+            return `<article class="project-card glass-card rounded-xl overflow-hidden reveal${featuredClass}">
+                <a href="${escapeHtml(primaryUrl)}" target="_blank" rel="noopener noreferrer" class="project-card-media block">
+                    <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="${imgClass}">
+                </a>
+                <div class="p-5 flex flex-col">
+                    <div class="flex flex-wrap items-center gap-2 mb-3">${badge}${tagsHtml}</div>
+                    <h3 class="font-mono font-bold text-white text-lg mb-2">${escapeHtml(p.title)}</h3>
+                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">${escapeHtml(p.description)}</p>
+                    ${projectLinksHtml(p)}
+                </div>
+            </article>`;
+        }
+
         async function renderProjects() {
             const grid = document.getElementById('projects-grid');
+            if (!grid) return;
             try {
                 const res = await fetch('data/projects.json');
                 if (!res.ok) throw new Error('Fetch failed');
                 const projects = await res.json();
                 const visible = projects.filter(p => p.visible === true);
                 const sorted = [...visible].sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-                grid.innerHTML = sorted.map(p => buildProjectCard(p)).join('');
+                grid.innerHTML = sorted.map((p, i) => buildProjectCard(p, p.featured === true && i === 0)).join('');
                 document.querySelectorAll('#projects-grid .project-card').forEach((el, i) => {
                     el.style.transitionDelay = `${i * 60}ms`;
                 });
@@ -174,22 +111,48 @@
             }
         }
 
+        const TECH_CATEGORY_ORDER = ['Cloud', 'Orchestration', 'IaC / CI', 'Languages', 'Data', 'Observability'];
+        const TECH_CATEGORY_ICONS = {
+            'Cloud': '☁️',
+            'Orchestration': '☸️',
+            'IaC / CI': '⚙️',
+            'Languages': '💻',
+            'Data': '🗄️',
+            'Observability': '📡'
+        };
+
         async function renderTechStack() {
             const grid = document.getElementById('techstack-grid');
+            if (!grid) return;
             try {
                 const res = await fetch('data/techstack.json');
                 if (!res.ok) throw new Error('Fetch failed');
                 const techs = await res.json();
                 const visible = techs.filter(t => t.visible === true);
-                grid.innerHTML = visible.map(t => `
-                    <div class="tech-tile reveal">
-                        <img src="${t.icon}" alt="${t.name}" />
-                        <span>${t.name}</span>
+                const groups = {};
+                visible.forEach(t => {
+                    const cat = t.category || 'Other';
+                    (groups[cat] ||= []).push(t);
+                });
+                const ordered = TECH_CATEGORY_ORDER.filter(cat => groups[cat] && groups[cat].length);
+                Object.keys(groups).forEach(cat => {
+                    if (!ordered.includes(cat)) ordered.push(cat);
+                });
+
+                grid.innerHTML = ordered.map(cat => `
+                    <div class="tech-group reveal">
+                        <h3 class="tech-group-title"><span class="tech-group-icon" aria-hidden="true">${TECH_CATEGORY_ICONS[cat] || '•'}</span>${escapeHtml(cat)}</h3>
+                        <div class="tech-grid">
+                            ${groups[cat].map(t => `
+                                <div class="tech-tile">
+                                    <img src="${escapeHtml(t.icon)}" alt="${escapeHtml(t.name)}" />
+                                    <span>${escapeHtml(t.name)}</span>
+                                </div>
+                            `).join('')}
+                        </div>
                     </div>
                 `).join('');
-                document.querySelectorAll('#techstack-grid .tech-tile').forEach((el, i) => {
-                    el.style.transitionDelay = `${i * 40}ms`;
-                });
+
                 if (revealObserver) {
                     grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
                 }
@@ -199,50 +162,31 @@
             }
         }
 
-        function buildTimelineCard(companyName, role, isLeft, options = {}) {
-            const { showCompanyHeader = false, showCompanyInCard = true } = options;
+        function buildTimelineCard(companyName, role, options = {}) {
+            const { showCompanyHeader = false, showCompanyInCard = true, location = '' } = options;
             const promotedBadge = role.promoted === true ? '<span class="promoted-badge">↑ Promoted</span>' : '';
 
             const companyHeaderHtml = showCompanyHeader ? `<h3 class="font-mono font-bold text-white text-lg mb-3">${escapeHtml(companyName)}</h3>` : '';
             const companyInCardHtml = showCompanyInCard ? `<h3 class="font-mono font-bold text-white text-lg">${escapeHtml(companyName)}</h3>` : '';
-            const titleHtml = `<p class="text-[#00ff88] font-mono text-sm">${escapeHtml(role.title)}${promotedBadge ? ' ' + promotedBadge : ''}</p>`;
-            const dateHtml = `<p class="text-gray-500 text-sm mt-1">${escapeHtml(role.from)} – ${escapeHtml(role.to)}</p>`;
-
-            const cardHtml = `
-                <div class="timeline-card glass-card rounded-xl p-6 w-full reveal">
-                    ${companyInCardHtml}
-                    ${titleHtml}
-                    ${dateHtml}
-                </div>
-            `;
-
-            if (isLeft) {
-                return `
-                    <div class="timeline-item">
-                        <div class="timeline-left flex justify-end pl-4 md:pl-0 md:pr-4">
-                            <div class="w-full max-w-[calc(100%-2rem)] md:max-w-none">
-                                ${companyHeaderHtml}
-                                ${cardHtml}
-                            </div>
-                        </div>
-                        <div class="timeline-center">
-                            <div class="dot timeline-dot"></div>
-                        </div>
-                        <div class="timeline-right"></div>
-                    </div>
-                `;
-            }
+            const titleHtml = `<p class="text-gray-200 font-mono text-sm">${escapeHtml(role.title)}${promotedBadge ? ' ' + promotedBadge : ''}</p>`;
+            const metaParts = [`${escapeHtml(role.from)} – ${escapeHtml(role.to)}`];
+            if (location) metaParts.push(escapeHtml(location));
+            const dateHtml = `<p class="text-gray-500 text-sm mt-1">${metaParts.join(' · ')}</p>`;
+            const bullets = (role.bullets || []).map(b => `<li>${escapeHtml(b)}</li>`).join('');
+            const bulletsHtml = bullets ? `<ul class="experience-bullets">${bullets}</ul>` : '';
 
             return `
                 <div class="timeline-item">
-                    <div class="timeline-left"></div>
                     <div class="timeline-center">
                         <div class="dot timeline-dot"></div>
                     </div>
-                    <div class="timeline-right pl-4">
-                        <div class="w-full max-w-[calc(100%-2rem)] md:max-w-none">
-                            ${companyHeaderHtml}
-                            ${cardHtml}
+                    <div class="timeline-content">
+                        ${companyHeaderHtml}
+                        <div class="timeline-card glass-card rounded-xl p-6 w-full reveal">
+                            ${companyInCardHtml}
+                            ${titleHtml}
+                            ${dateHtml}
+                            ${bulletsHtml}
                         </div>
                     </div>
                 </div>
@@ -251,22 +195,20 @@
 
         async function renderExperience() {
             const container = document.getElementById('experience-timeline');
+            if (!container) return;
             try {
                 const res = await fetch('data/experience.json');
                 if (!res.ok) throw new Error('Fetch failed');
                 const companies = await res.json();
                 const visible = companies.filter(c => c.visible === true);
 
-                let itemIndex = 0;  // global counter for alternating left/right
-
                 container.innerHTML = visible.map(company => {
                     const isMultiRole = Array.isArray(company.roles) && company.roles.length > 1;
                     return (company.roles || []).map((role, roleIdx) => {
-                        const isLeft = itemIndex % 2 === 0;
-                        itemIndex++;
-                        return buildTimelineCard(company.company, role, isLeft, {
+                        return buildTimelineCard(company.company, role, {
                             showCompanyHeader: isMultiRole && roleIdx === 0,
-                            showCompanyInCard: !isMultiRole
+                            showCompanyInCard: !isMultiRole,
+                            location: company.location || ''
                         });
                     }).join('');
                 }).join('');
@@ -280,10 +222,30 @@
             }
         }
 
+        function initScrollSpy() {
+            const sectionIds = ['about', 'skills', 'experience', 'projects', 'contact'];
+            const links = document.querySelectorAll('.nav-link[href^="#"]');
+            if (!links.length) return;
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const hash = '#' + entry.target.id;
+                    links.forEach(link => {
+                        link.classList.toggle('nav-active', link.getAttribute('href') === hash);
+                    });
+                });
+            }, { rootMargin: '-35% 0px -55% 0px', threshold: 0 });
+
+            sectionIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) observer.observe(el);
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            // IntersectionObserver for fade-in-up (existing sections)
             const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -297,25 +259,26 @@
                     entries.forEach(entry => {
                         if (entry.isIntersecting) {
                             entry.target.classList.add('visible');
-                            revealObserver.unobserve(entry.target); // animate once, never reverse
+                            revealObserver.unobserve(entry.target);
                         }
                     });
                 }, { threshold: 0.12 });
                 document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+            } else {
+                document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
             }
 
             function animateCounter(el) {
                 const target = parseInt(el.dataset.target);
                 const suffix = el.dataset.suffix || '';
-                const duration = 1200; // ms
+                const duration = 1200;
                 const steps = 40;
                 const increment = target / steps;
-                let current = 0;
                 let step = 0;
 
                 const timer = setInterval(() => {
                     step++;
-                    current = Math.min(Math.round(increment * step), target);
+                    const current = Math.min(Math.round(increment * step), target);
                     el.textContent = current + suffix;
                     if (step >= steps) clearInterval(timer);
                 }, duration / steps);
@@ -336,21 +299,23 @@
                             statsObserver.unobserve(entry.target);
                         }
                     });
-                }, { threshold: 0.5 }); // higher threshold — wait until card is well in view
+                }, { threshold: 0.5 });
                 document.querySelectorAll('.stat-card').forEach(el => statsObserver.observe(el));
             }
 
-            initBgIcons();
+            initScrollSpy();
             renderProjects();
             renderTechStack();
             renderExperience();
         });
 
-        // Smooth scroll for anchor links
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (!href || href === '#') return;
+                const target = document.querySelector(href);
+                if (!target) return;
                 e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
             });
         });

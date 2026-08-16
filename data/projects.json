@@ -1,5 +1,30 @@
 [
   {
+    "id": "kubepulse",
+    "title": "KubePulse",
+    "description": "Self-hosted, push-based Kubernetes monitoring. Agents send live CPU/memory metrics over HTTPS with no inbound ports. Multi-cluster (GKE, EKS, AKS), Helm-packaged agent, dashboard on Cloud Run.",
+    "image": "images/portfolio/Kubernetes2.webp",
+    "tags": ["Python", "Helm", "Kubernetes", "Cloud Run"],
+    "links": {
+      "github": "https://github.com/dhruvmistry2000/kubepulse",
+      "dockerhub": "https://hub.docker.com/r/dhruvmistry200/kubepulse-agent"
+    },
+    "featured": true,
+    "visible": true
+  },
+  {
+    "id": "mybash",
+    "title": "mybash",
+    "description": "One-command Linux bash setup: Starship, Fzf, Zoxide, Fastfetch, Wi-Fi, and Bluetooth. Reproducible across distros via a single curl — hours of setup down to under a minute.",
+    "image": "images/portfolio/mybash1.png",
+    "tags": ["Bash", "Linux", "Git"],
+    "links": {
+      "github": "https://github.com/dhruvmistry2000/mybash"
+    },
+    "featured": false,
+    "visible": true
+  },
+  {
     "id": "mylinux",
     "title": "Mylinux",
     "description": "Minimal Arch Linux setup with BSPWM for a lightweight, tiling workflow. High customization and efficiency.",
@@ -8,19 +33,7 @@
     "links": {
       "github": "https://github.com/dhruvmistry2000/mylinux"
     },
-    "featured": true,
-    "visible": true
-  },
-  {
-    "id": "mybash",
-    "title": "Mybash",
-    "description": "Custom Bash scripts for automation, system monitoring, and environment setup. Well-documented for easy use.",
-    "image": "images/portfolio/mybash1.png",
-    "tags": ["Bash"],
-    "links": {
-      "github": "https://github.com/dhruvmistry2000/mybash"
-    },
-    "featured": true,
+    "featured": false,
     "visible": true
   },
   {
@@ -33,7 +46,7 @@
       "github": "https://github.com/dhruvmistry2000/mydocker/tree/main/terminal-doom-alpine",
       "dockerhub": "https://hub.docker.com/r/dhruvmistry200/doom-terminal"
     },
-    "featured": true,
+    "featured": false,
     "visible": true
   },
   {
@@ -45,7 +58,7 @@
     "links": {
       "github": "https://github.com/dhruvmistry2000/mykubernetes"
     },
-    "featured": true,
+    "featured": false,
     "visible": true
   },
   {
@@ -83,18 +96,5 @@
     },
     "featured": true,
     "visible": false
-  },
-  {
-    "id": "kubepulse",
-    "title": "Kubepulse",
-    "description": "Lightweight self-hosted K8s monitoring dashboard. Agent pushes data over HTTPS, no inbound ports.",
-    "image": "images/portfolio/kubernetes.png",
-    "tags": ["Kubernetes", "Helm", "GitHub"],
-    "links": {
-      "github": "https://github.com/dhruvmistry2000/kubepulse",
-      "dockerhub": "https://hub.docker.com/r/dhruvmistry200/kubepulse-agent"
-    },
-    "featured": true,
-    "visible": true
   }
 ]

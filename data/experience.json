@@ -1,46 +1,71 @@
 [
   {
-    "id": "oneknotone",
-    "company": "Oneknotone Technologies LLP",
-    "visible": true,
-    "roles": [
-      {
-        "title": "AWS Engineer",
-        "from": "May 2024",
-        "to": "Feb 2025",
-        "promoted": false
-      }
-    ]
-  },
-  {
-    "id": "pearlthoughts",
-    "company": "Pearlthoughts",
-    "visible": true,
-    "roles": [
-      {
-        "title": "DevOps Engineer Intern",
-        "from": "May 2025",
-        "to": "Aug 2025",
-        "promoted": false
-      },
-      {
-        "title": "DevOps Engineer",
-        "from": "July 2025",
-        "to": "Oct 2025",
-        "promoted": true
-      }
-    ]
-  },
-  {
     "id": "cleanstart",
     "company": "Cleanstart",
+    "location": "Ahmedabad, India",
     "visible": true,
     "roles": [
       {
         "title": "Associate DevOps Engineer",
         "from": "Oct 2025",
         "to": "Present",
-        "promoted": false
+        "promoted": false,
+        "bullets": [
+          "Provisioned GKE clusters with dedicated node pools separating stateful (ClickHouse) and stateless workloads across 2+ environments, enforcing pod disruption budgets for zero-downtime operations.",
+          "Built the full CDP production environment from scratch covering 6+ services: compute, ClickHouse, MongoDB Atlas, Redis, Kafka, and GCE Ingress, with fault tolerance at every layer.",
+          "Architected a unified Cloud Build CI/CD pipeline supporting both DEV and PROD in a single config, cutting pipeline maintenance overhead by 50%.",
+          "Deployed ArgoCD on production GKE with Image Updater for streamlined tag PRs and manual sync gates on critical services, enabling GitOps-driven rollouts.",
+          "Developed a GCS-to-Kafka image sync pipeline using Cloud Run Functions with retry logic and dead-letter handling, processing metadata for 3+ environments.",
+          "Eliminated static credentials across GCP, AWS, and Azure by implementing Workload Identity and enforcing least-privilege IAM policies across all service accounts.",
+          "Secured MongoDB Atlas connectivity via VPC peering with GKE VPC; hardened all Redis VMs by disabling public internet access, reducing attack surface."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pearlthoughts",
+    "company": "PearlThoughts",
+    "location": "Remote",
+    "visible": true,
+    "roles": [
+      {
+        "title": "DevOps Engineer Intern",
+        "from": "May 2025",
+        "to": "July 2025",
+        "promoted": false,
+        "bullets": [
+          "Oversaw infrastructure across 4 cloud platforms (AWS, GCP, Azure, and Hetzner), supporting multiple concurrent client projects."
+        ]
+      },
+      {
+        "title": "DevOps Engineer",
+        "from": "July 2025",
+        "to": "Oct 2025",
+        "promoted": true,
+        "bullets": [
+          "Led full infrastructure migration of a production project from AWS to Hetzner using Terraform, provisioning Kubernetes clusters with scripted rollback, reducing cloud costs by 30%.",
+          "Optimized cloud spend across GCP and Hetzner environments through rightsizing and resource cleanup, achieving measurable monthly savings.",
+          "Implemented IaC using Terraform and Ansible across all environments; integrated Datadog for unified observability and alerting."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oneknotone",
+    "company": "Oneknotone Technologies LLP",
+    "location": "Vadodara, India",
+    "visible": true,
+    "roles": [
+      {
+        "title": "AWS Engineer",
+        "from": "May 2024",
+        "to": "Feb 2025",
+        "promoted": false,
+        "bullets": [
+          "Administered AWS infrastructure and deployment pipelines for an Unreal Engine-based product, supporting load-based testing across 3+ environments.",
+          "Developed Python and shell scripts that systematized 10+ repetitive operational tasks, saving approximately 5 hours per week in manual effort.",
+          "Maintained GitHub repositories and CI workflows, supporting a team of 5+ developers with reliable deployment tooling."
+        ]
       }
     ]
   }

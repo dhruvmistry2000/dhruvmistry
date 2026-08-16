@@ -4,51 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dhruv Mistry | DevOps Engineer</title>
-    <meta name="description" content="Dhruv Mistry - DevOps Engineer, Kubernetes Specialist, Cloud Infrastructure Builder">
+    <meta name="description" content="Dhruv Mistry — DevOps Engineer. Kubernetes, Terraform, GitOps, and cloud infrastructure across AWS, GCP, and Hetzner.">
     <link rel="icon" href="images/letter-d.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: { DEFAULT: '#0a0a0f', navy: '#0d1117' },
+                        accent: { green: '#00ff88', cyan: '#00d4ff' }
+                    },
+                    fontFamily: {
+                        mono: ['HackNerdFont', 'ui-monospace', 'monospace'],
+                        sans: ['IBM Plex Sans', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
     <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="antialiased">
-    <!-- Gradient blobs background -->
-    <div class="blob blob-1" aria-hidden="true"></div>
-    <div class="blob blob-2" aria-hidden="true"></div>
-    <div class="blob blob-3" aria-hidden="true"></div>
-
     <!-- NAVBAR -->
     <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass py-4 px-6 lg:px-12">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
             <a href="#hero" class="font-mono text-lg font-semibold text-white flex items-center gap-1">
                 dhruv.sh<span class="cursor-blink"></span>
             </a>
-            <ul class="hidden md:flex items-center gap-8">
-                <li><a href="#about" class="text-gray-400 hover:text-[#00ff88] transition-colors">About</a></li>
-                <li><a href="#skills" class="text-gray-400 hover:text-[#00ff88] transition-colors">Tech Stack</a></li>
-                <li><a href="#experience" class="text-gray-400 hover:text-[#00ff88] transition-colors">Experience</a></li>
-                <li><a href="#projects" class="text-gray-400 hover:text-[#00ff88] transition-colors">Projects</a></li>
-                <li><a href="scripts.html" class="text-gray-400 hover:text-[#00ff88] transition-colors">Scripts</a></li>
-                <li><a href="#contact" class="text-gray-400 hover:text-[#00ff88] transition-colors">Contact</a></li>
+            <ul class="hidden md:flex items-center gap-7">
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Tech Stack</a></li>
+                <li><a href="#experience" class="nav-link">Experience</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="scripts.html" class="nav-link">Scripts</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
             <button id="mobile-menu-btn" class="md:hidden text-gray-400 hover:text-white p-2" aria-label="Toggle menu">
                 <i class="fas fa-bars text-xl"></i>
             </button>
         </div>
-        <!-- Mobile menu overlay -->
         <div id="mobile-menu-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden opacity-0 pointer-events-none transition-opacity duration-300" aria-hidden="true"></div>
-        <!-- Mobile menu -->
         <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 bottom-0 w-64 glass p-6 pt-20 z-50 md:hidden">
             <ul class="space-y-4">
-                <li><a href="#about" class="block text-gray-400 hover:text-[#00ff88] py-2">About</a></li>
-                <li><a href="#skills" class="block text-gray-400 hover:text-[#00ff88] py-2">Tech Stack</a></li>
-                <li><a href="#experience" class="block text-gray-400 hover:text-[#00ff88] py-2">Experience</a></li>
-                <li><a href="#projects" class="block text-gray-400 hover:text-[#00ff88] py-2">Projects</a></li>
-                <li><a href="scripts.html" class="block text-gray-400 hover:text-[#00ff88] py-2">Scripts</a></li>
-                <li><a href="#contact" class="block text-gray-400 hover:text-[#00ff88] py-2">Contact</a></li>
+                <li><a href="#about" class="nav-link block py-2">About</a></li>
+                <li><a href="#skills" class="nav-link block py-2">Tech Stack</a></li>
+                <li><a href="#experience" class="nav-link block py-2">Experience</a></li>
+                <li><a href="#projects" class="nav-link block py-2">Projects</a></li>
+                <li><a href="scripts.html" class="nav-link block py-2">Scripts</a></li>
+                <li><a href="#contact" class="nav-link block py-2">Contact</a></li>
             </ul>
             <button id="mobile-menu-close" class="absolute top-6 right-6 text-gray-400 hover:text-white">
                 <i class="fas fa-times text-xl"></i>
@@ -57,41 +66,48 @@
     </nav>
 
     <!-- HERO -->
-    <section id="hero" class="min-h-screen flex items-center pt-20 pb-16 px-6 lg:px-12 relative">
-        <div class="hero-bg-icons" aria-hidden="true"></div>
-        <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 items-center">
+    <section id="hero" class="min-h-screen flex items-center pt-20 pb-16 px-6 lg:px-12 relative overflow-hidden">
+        <div class="blob blob-1" aria-hidden="true"></div>
+        <div class="blob blob-2" aria-hidden="true"></div>
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-12 items-center relative z-[1]">
             <div class="fade-in-up visible">
-                <h1 class="font-mono text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
+                <span class="availability-pill">Available for roles</span>
+                <h1 class="font-mono text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4 mt-5">
                     Hi, I'm Dhruv Mistry
                 </h1>
                 <p class="font-mono text-xl md:text-2xl text-[#00ff88] mb-4 min-h-[2.5rem]">
                     <span id="typewriter"></span><span class="cursor-blink"></span>
                 </p>
-                <p class="text-gray-400 text-lg mb-8 max-w-xl">
-                    DevOps Engineer with hands-on experience in AWS, GCP, Docker, Kubernetes, and CI/CD automation. Passionate about cloud-native technologies and building scalable infrastructure.
+                <p class="text-gray-400 text-lg mb-8 max-w-xl leading-relaxed">
+                    DevOps Engineer with 2+ years designing and operating cloud-native infrastructure across AWS, GCP, and Hetzner. Kubernetes, Terraform, and GitOps with ArgoCD — production stacks built from scratch.
                 </p>
                 <div class="flex flex-wrap gap-4">
                     <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 bg-[#00ff88] text-[#0a0a0f] font-mono font-semibold rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.5)] transition-all">
                         View My Work <i class="fas fa-arrow-right"></i>
                     </a>
-                    <a href="Dhruv.pdf" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 border border-[#00ff88] text-[#00ff88] font-mono font-semibold rounded-lg hover:bg-[#00ff88]/10 transition-all">
+                    <a href="Dhruv.pdf" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 border border-white/15 text-gray-200 font-mono font-semibold rounded-lg hover:border-[#00ff88] hover:text-[#00ff88] transition-all">
                         Download CV <i class="fas fa-download"></i>
                     </a>
                 </div>
             </div>
             <div class="relative flex flex-col items-center lg:items-end gap-8">
-                <div class="relative">
-                    <div class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border-2 border-[#00ff88] shadow-[0_0_40px_rgba(0,255,136,0.3)]">
-                        <img src="images/dhruv.jpg" alt="Dhruv Mistry" class="w-full h-full object-cover">
-                    </div>
+                <div class="w-48 h-48 md:w-64 md:h-64 rounded-full overflow-hidden border border-white/15">
+                    <img src="images/dhruv.jpg" alt="Dhruv Mistry" class="w-full h-full object-cover">
                 </div>
-                <div class="glass-card rounded-xl p-4 w-full max-w-sm font-mono text-sm hero-terminal">
-                    <div class="terminal-line mb-2"><span class="terminal-prompt">$</span> <span class="terminal-cmd">whoami  →  dhruv</span></div>
-                    <div class="terminal-line mb-2"><span class="terminal-prompt">$</span> <span class="terminal-cmd">kubectl delete pod mondays</span></div>
-                    <div class="terminal-line mb-2"><span class="terminal-prompt">$</span> <span class="terminal-cmd">git commit -m "fix: fixed the fix that fixed the fix"</span></div>
-                    <div class="terminal-line mb-2"><span class="terminal-prompt">$</span> <span class="terminal-cmd">docker run --rm -it my-life --restart=always</span></div>
-                    <div class="terminal-line mb-2"><span class="terminal-prompt">$</span> <span class="terminal-cmd">terraform destroy production  # just kidding</span></div>
-                    <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-cmd">df -h /skills  →  always expanding</span><span class="cursor-blink"></span></div>
+                <div class="hero-terminal glass-card rounded-xl w-full max-w-sm">
+                    <div class="terminal-bar">
+                        <span class="terminal-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                        <span class="terminal-title">dhruv@ahmedabad:~</span>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-cmd">whoami  →  dhruv</span></div>
+                        <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-cmd">kubectl delete pod mondays</span></div>
+                        <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-cmd">git commit -m "fix: fixed the fix"</span></div>
+                        <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-cmd">docker run --rm -it my-life --restart=always</span></div>
+                        <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-cmd">terraform destroy production  # kidding</span></div>
+                        <div class="terminal-line"><span class="terminal-prompt">$</span> <span class="terminal-cmd">df -h /skills  →  always expanding</span><span class="cursor-blink"></span></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -99,36 +115,34 @@
 
     <!-- ABOUT -->
     <section id="about" class="py-24 px-6 lg:px-12 relative">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid lg:grid-cols-2 gap-12 items-center">
-                <div class="flex justify-center lg:justify-start reveal">
-                    <div class="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden border-2 border-[#00ff88] shadow-[0_0_40px_rgba(0,255,136,0.3)]">
-                        <img src="images/dhruv.jpg" alt="Dhruv Mistry" class="w-full h-full object-cover">
-                    </div>
-                </div>
-                <div class="reveal">
-                    <p class="font-mono text-xs text-[#00ff88] uppercase tracking-widest mb-3">ABOUT ME</p>
-                    <h2 class="font-mono text-2xl md:text-3xl font-bold text-white mb-4">Building Infrastructure That Doesn't Break at 3AM</h2>
-                    <p class="text-gray-400 leading-relaxed mb-8">
-                        I'm a DevOps Engineer based in India with hands-on experience across AWS, GCP, Docker, and Kubernetes. I've spent the last year working in production-grade Kubernetes environments — managing clusters, scaling workloads, handling zero-downtime deployments, and keeping things reliable when it matters most. I care deeply about clean automation, solid CI/CD pipelines, and infrastructure that teams can actually trust.
+        <div class="max-w-3xl mx-auto">
+            <div class="reveal">
+                <p class="section-kicker">01 / About</p>
+                <h2 class="font-mono text-2xl md:text-3xl font-bold text-white mb-4">Building Infrastructure That Doesn't Break at 3AM</h2>
+                <div class="about-copy text-gray-400 leading-relaxed space-y-4 mb-8">
+                    <p>
+                        I'm Dhruv Mistry, a DevOps Engineer in Ahmedabad, India. I graduated with a B.E. in Computer Science and Engineering from Gujarat Technological University (2020–2024) and have spent 2+ years designing and running cloud-native infrastructure across AWS, GCP, Azure, and Hetzner.
                     </p>
-                    <div class="grid grid-cols-3 gap-4 mb-8">
-                        <div class="glass-card rounded-xl p-4 text-center stat-card reveal">
-                            <p class="stat-number font-mono text-2xl md:text-3xl font-bold text-[#00ff88]" data-target="1" data-suffix="+">0+</p>
-                            <p class="stat-label text-gray-500 text-xs mt-1">Year Production K8s</p>
-                        </div>
-                        <div class="glass-card rounded-xl p-4 text-center stat-card reveal">
-                            <p class="stat-number font-mono text-2xl md:text-3xl font-bold text-[#00ff88]" data-target="8" data-suffix="+">0+</p>
-                            <p class="stat-label text-gray-500 text-xs mt-1">Open Source Projects</p>
-                        </div>
-                        <div class="glass-card rounded-xl p-4 text-center stat-card reveal">
-                            <p class="stat-number font-mono text-2xl md:text-3xl font-bold text-[#00ff88]" data-target="3" data-suffix="">0</p>
-                            <p class="stat-label text-gray-500 text-xs mt-1">Companies Contributed To</p>
-                        </div>
+                    <p>
+                        I started as an AWS Engineer at Oneknotone, owning pipelines for an Unreal Engine product and writing Python and shell scripts that cut hours of weekly toil. At PearlThoughts I moved from intern to engineer, ran client infra on four clouds, and led an AWS → Hetzner migration with Terraform that dropped cloud cost by 30%. Now at Cleanstart I build production GKE from scratch — dedicated node pools, GitOps with ArgoCD, a unified Cloud Build pipeline, and a full CDP stack (ClickHouse, Kafka, Redis, MongoDB Atlas) with Workload Identity instead of static credentials.
+                    </p>
+                    <p>
+                        Outside work I ship open source: KubePulse, a push-based multi-cluster Kubernetes dashboard, and mybash, a one-command Linux environment. I also maintain Arch and Hyprland setups and share Linux work on <a href="https://www.youtube.com/@LinuxMitra" target="_blank" rel="noopener noreferrer" class="text-[#00ff88] hover:underline">LinuxMitra</a>. I care about clean automation, least-privilege security, and infrastructure teams can actually trust.
+                    </p>
+                </div>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="glass-card rounded-xl p-4 text-center stat-card reveal">
+                        <p class="stat-number font-mono text-2xl md:text-3xl font-bold text-[#00ff88]" data-target="2" data-suffix="+">0+</p>
+                        <p class="stat-label text-gray-500 text-xs mt-1">Years Experience</p>
                     </div>
-                    <a href="Dhruv.pdf" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 border border-[#00ff88] text-[#00ff88] font-mono font-semibold rounded-lg hover:bg-[#00ff88]/10 transition-all">
-                        Download CV <i class="fas fa-download"></i>
-                    </a>
+                    <div class="glass-card rounded-xl p-4 text-center stat-card reveal">
+                        <p class="stat-number font-mono text-2xl md:text-3xl font-bold text-[#00ff88]" data-target="8" data-suffix="+">0+</p>
+                        <p class="stat-label text-gray-500 text-xs mt-1">Open Source Projects</p>
+                    </div>
+                    <div class="glass-card rounded-xl p-4 text-center stat-card reveal">
+                        <p class="stat-number font-mono text-2xl md:text-3xl font-bold text-[#00ff88]" data-target="3" data-suffix="">0</p>
+                        <p class="stat-label text-gray-500 text-xs mt-1">Companies Contributed To</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -137,25 +151,34 @@
     <!-- SKILLS / TECH STACK -->
     <section id="skills" class="py-24 px-6 lg:px-12 relative">
         <div class="max-w-7xl mx-auto">
+            <p class="section-kicker fade-in-up">02 / Stack</p>
             <h2 class="font-mono text-3xl md:text-4xl font-bold text-white mb-12 fade-in-up">Tech Stack</h2>
-            <div id="techstack-grid" class="tech-grid fade-in-up"></div>
+            <div id="techstack-grid" class="tech-groups fade-in-up"></div>
         </div>
     </section>
 
     <!-- EXPERIENCE -->
     <section id="experience" class="py-24 px-6 lg:px-12 relative">
         <div class="max-w-4xl mx-auto">
+            <p class="section-kicker fade-in-up">03 / Experience</p>
             <h2 class="font-mono text-3xl md:text-4xl font-bold text-white mb-16 fade-in-up">Experience</h2>
-            <div id="experience-timeline" class="space-y-0"></div>
+            <div id="experience-timeline" class="experience-rail"></div>
+            <div id="education" class="education-card glass-card rounded-xl p-6 md:p-8 mt-12 reveal">
+                <p class="section-kicker mb-3">Education</p>
+                <h3 class="font-mono font-bold text-white text-lg md:text-xl mb-1">B.E. Computer Science and Engineering</h3>
+                <p class="text-gray-200 font-mono text-sm mb-2">Gujarat Technological University</p>
+                <p class="text-gray-500 text-sm">2020 – 2024 · Ahmedabad, India</p>
+            </div>
         </div>
     </section>
 
     <!-- PROJECTS -->
     <section id="projects" class="py-24 px-6 lg:px-12 relative">
         <div class="max-w-7xl mx-auto">
+            <p class="section-kicker fade-in-up">04 / Work</p>
             <h2 class="font-mono text-3xl md:text-4xl font-bold text-white mb-4 fade-in-up">Recent Works</h2>
-            <p class="text-gray-400 mb-12 max-w-2xl fade-in-up">Here are some of my favorite projects I have done lately. Feel free to check them out.</p>
-            <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            <p class="text-gray-400 mb-12 max-w-2xl fade-in-up">Production tools first, then the side projects I still enjoy shipping.</p>
+            <div id="projects-grid" class="projects-grid"></div>
         </div>
     </section>
 
@@ -163,17 +186,16 @@
     <section id="contact" class="py-24 px-6 lg:px-12 relative">
         <div class="max-w-[600px] mx-auto">
             <div class="glass-card rounded-xl p-8 text-center reveal">
-                <p class="font-mono text-xs text-[#00ff88] uppercase tracking-widest mb-3">CONTACT</p>
+                <p class="section-kicker mb-3">05 / Contact</p>
                 <h2 class="font-mono text-2xl md:text-3xl font-bold text-white mb-2">Let's Work Together</h2>
+                <p class="text-gray-400 text-sm mb-2">Ahmedabad, India</p>
                 <p class="text-gray-400 text-sm mb-6">Open to DevOps roles, freelance infrastructure work, and open-source collaboration. I reply fast.</p>
-                <p class="mb-6"><a href="scripts.html" class="text-sm text-gray-500 hover:text-[#00ff88] transition-colors">Browse all scripts →</a></p>
                 <a href="mailto:dhruvmistry2000@gmail.com" class="font-mono text-[#00ff88] text-lg hover:underline block mb-6">dhruvmistry2000@gmail.com</a>
                 <div class="flex justify-center gap-4 mb-6">
-                    <a href="https://github.com/dhruvmistry2000" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-[#00ff88] hover:shadow-[0_0_20px_rgba(0,255,136,0.3)] transition-all"><i class="fab fa-github text-xl"></i></a>
-                    <a href="https://www.linkedin.com/in/dhruvmistry2000/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-[#00ff88] hover:shadow-[0_0_20px_rgba(0,255,136,0.3)] transition-all"><i class="fab fa-linkedin text-xl"></i></a>
-                    <a href="https://hub.docker.com/u/dhruvmistry200" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-[#00ff88] hover:shadow-[0_0_20px_rgba(0,255,136,0.3)] transition-all"><i class="fab fa-docker text-xl"></i></a>
-                    <a href="https://www.youtube.com/@LinuxMitra" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-[#00ff88] hover:shadow-[0_0_20px_rgba(0,255,136,0.3)] transition-all"><i class="fab fa-youtube text-xl"></i></a>
-                    <a href="https://www.instagram.com/xx_itzdhruv_xx/" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-lg glass flex items-center justify-center text-gray-400 hover:text-[#00ff88] hover:shadow-[0_0_20px_rgba(0,255,136,0.3)] transition-all"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="https://github.com/dhruvmistry2000" target="_blank" rel="noopener noreferrer" class="social-btn" title="GitHub"><i class="fab fa-github text-xl"></i></a>
+                    <a href="https://www.linkedin.com/in/dhruvmistry2000/" target="_blank" rel="noopener noreferrer" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin text-xl"></i></a>
+                    <a href="https://hub.docker.com/u/dhruvmistry200" target="_blank" rel="noopener noreferrer" class="social-btn" title="Docker Hub"><i class="fab fa-docker text-xl"></i></a>
+                    <a href="https://www.youtube.com/@LinuxMitra" target="_blank" rel="noopener noreferrer" class="social-btn" title="YouTube"><i class="fab fa-youtube text-xl"></i></a>
                 </div>
                 <a href="mailto:dhruvmistry2000@gmail.com" class="inline-flex items-center gap-2 px-6 py-3 bg-[#00ff88] text-[#0a0a0f] font-mono font-semibold rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.5)] transition-all">
                     Say Hello <i class="fas fa-paper-plane"></i>
@@ -186,9 +208,14 @@
     <footer class="py-8 px-6 border-t border-[rgba(255,255,255,0.08)]">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
             <span class="text-gray-500 text-sm">© Copyright Dhruv 2026</span>
-            <a href="#hero" class="text-gray-400 hover:text-[#00ff88] transition-colors flex items-center gap-2">
-                <i class="fas fa-arrow-up"></i> Back to top
-            </a>
+            <div class="flex items-center gap-4 text-gray-500">
+                <a href="https://github.com/dhruvmistry2000" target="_blank" rel="noopener noreferrer" class="hover:text-[#00ff88] transition-colors" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/dhruvmistry2000/" target="_blank" rel="noopener noreferrer" class="hover:text-[#00ff88] transition-colors" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/xx_itzdhruv_xx/" target="_blank" rel="noopener noreferrer" class="hover:text-[#00ff88] transition-colors" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#hero" class="hover:text-[#00ff88] transition-colors flex items-center gap-2 text-sm">
+                    <i class="fas fa-arrow-up"></i> Back to top
+                </a>
+            </div>
         </div>
     </footer>
     <script src="js/main.js" defer></script>
