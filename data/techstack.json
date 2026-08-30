@@ -14,16 +14,16 @@
     "visible": true
   },
   {
-    "id": "azure",
-    "name": "Azure",
-    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg",
+    "id": "hetzner",
+    "name": "Hetzner",
+    "icon": "https://cdn.simpleicons.org/hetzner/D50C2D",
     "category": "Cloud",
     "visible": true
   },
   {
-    "id": "hetzner",
-    "name": "Hetzner",
-    "icon": "https://cdn.simpleicons.org/hetzner/D50C2D",
+    "id": "azure",
+    "name": "Azure",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg",
     "category": "Cloud",
     "visible": true
   },
@@ -56,6 +56,13 @@
     "visible": true
   },
   {
+    "id": "linkerd",
+    "name": "Linkerd",
+    "icon": "https://cdn.simpleicons.org/linkerd/4070C0",
+    "category": "Orchestration",
+    "visible": true
+  },
+  {
     "id": "terraform",
     "name": "Terraform",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/terraform/terraform-original.svg",
@@ -77,6 +84,13 @@
     "visible": true
   },
   {
+    "id": "git",
+    "name": "Git",
+    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+    "category": "IaC / CI",
+    "visible": true
+  },
+  {
     "id": "gitlab",
     "name": "GitLab CI",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gitlab/gitlab-original.svg",
@@ -91,17 +105,10 @@
     "visible": true
   },
   {
-    "id": "git",
-    "name": "Git",
-    "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-    "category": "IaC / CI",
-    "visible": true
-  },
-  {
     "id": "linux",
     "name": "Linux",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
-    "category": "Languages",
+    "category": "Systems",
     "visible": true
   },
   {
@@ -144,7 +151,7 @@
     "name": "PostgreSQL",
     "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
     "category": "Data",
-    "visible": true
+    "visible": false
   },
   {
     "id": "clickhouse",

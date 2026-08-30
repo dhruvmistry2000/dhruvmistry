@@ -11,13 +11,14 @@
         "to": "Present",
         "promoted": false,
         "bullets": [
-          "Provisioned GKE clusters with dedicated node pools separating stateful (ClickHouse) and stateless workloads across 2+ environments, enforcing pod disruption budgets for zero-downtime operations.",
-          "Built the full CDP production environment from scratch covering 6+ services: compute, ClickHouse, MongoDB Atlas, Redis, Kafka, and GCE Ingress, with fault tolerance at every layer.",
-          "Architected a unified Cloud Build CI/CD pipeline supporting both DEV and PROD in a single config, cutting pipeline maintenance overhead by 50%.",
-          "Deployed ArgoCD on production GKE with Image Updater for streamlined tag PRs and manual sync gates on critical services, enabling GitOps-driven rollouts.",
-          "Developed a GCS-to-Kafka image sync pipeline using Cloud Run Functions with retry logic and dead-letter handling, processing metadata for 3+ environments.",
-          "Eliminated static credentials across GCP, AWS, and Azure by implementing Workload Identity and enforcing least-privilege IAM policies across all service accounts.",
-          "Secured MongoDB Atlas connectivity via VPC peering with GKE VPC; hardened all Redis VMs by disabling public internet access, reducing attack surface."
+          "Provisioned GKE for DEV and PROD with dedicated node pools isolating stateful ClickHouse from stateless workloads, and Pod Disruption Budgets so pool drains and upgrades do not evict those pods unchecked.",
+          "Built the Customer Data Platform (CDP) production environment from scratch: GCE compute, ClickHouse, MongoDB Atlas, Redis, Kafka, and GCE Ingress.",
+          "Replaced separate DEV and PROD Cloud Build pipelines with one parameterized config, and deployed ArgoCD with Image Updater plus manual sync gates on critical services for GitOps rollouts.",
+          "Built a GCS-to-Kafka metadata sync on Cloud Run Functions with retries and a dead-letter queue for the CDP environments.",
+          "Replaced static GCP service-account keys with Workload Identity and least-privilege IAM on GKE; peered MongoDB Atlas to the GKE VPC and removed public internet access from the Redis VMs.",
+          "Built a multi-cluster Prometheus + Grafana stack on VictoriaMetrics for node scale-up/scale-down visibility and per-cluster cost estimation across the GKE environments.",
+          "Authored the Cleansight Helm chart with Traefik Ingress; cert-manager issues a subdomain TLS cert only after Traefik LoadBalancer DNS and the subdomain record match, so renewals do not restart Traefik pods.",
+          "Deployed Linkerd on Cleanstart DEV and PROD GKE as the in-cluster service mesh, routing Kubernetes service-to-service (east-west) traffic through the Linkerd data plane instead of plain pod networking."
         ]
       }
     ]
@@ -29,23 +30,14 @@
     "visible": true,
     "roles": [
       {
-        "title": "DevOps Engineer Intern",
+        "title": "DevOps Engineer (Intern to Engineer)",
         "from": "May 2025",
-        "to": "July 2025",
-        "promoted": false,
-        "bullets": [
-          "Oversaw infrastructure across 4 cloud platforms (AWS, GCP, Azure, and Hetzner), supporting multiple concurrent client projects."
-        ]
-      },
-      {
-        "title": "DevOps Engineer",
-        "from": "July 2025",
         "to": "Oct 2025",
         "promoted": true,
         "bullets": [
-          "Led full infrastructure migration of a production project from AWS to Hetzner using Terraform, provisioning Kubernetes clusters with scripted rollback, reducing cloud costs by 30%.",
-          "Optimized cloud spend across GCP and Hetzner environments through rightsizing and resource cleanup, achieving measurable monthly savings.",
-          "Implemented IaC using Terraform and Ansible across all environments; integrated Datadog for unified observability and alerting."
+          "Owned infrastructure for concurrent client projects across AWS, GCP, Azure, and Hetzner — including the production cutover below, not only ticket-level ops.",
+          "Led a production AWS → Hetzner migration with Terraform: provisioned the Kubernetes cluster, shipped a scripted rollback path, and reduced that project's cloud cost by 30%.",
+          "Rightsized nodes and deleted unused disks, IPs, and idle resources on GCP and Hetzner; Terraform-managed those environments and added Datadog monitors and alerts on the workloads we ran."
         ]
       }
     ]
@@ -62,9 +54,8 @@
         "to": "Feb 2025",
         "promoted": false,
         "bullets": [
-          "Administered AWS infrastructure and deployment pipelines for an Unreal Engine-based product, supporting load-based testing across 3+ environments.",
-          "Developed Python and shell scripts that systematized 10+ repetitive operational tasks, saving approximately 5 hours per week in manual effort.",
-          "Maintained GitHub repositories and CI workflows, supporting a team of 5+ developers with reliable deployment tooling."
+          "Ran AWS infrastructure and deployment pipelines for an Unreal Engine product across test and production; wrote Python and Bash that removed about 5 hours per week of repetitive operational work.",
+          "Owned GitHub Actions CI for a 5-developer team so builds and deploys ran from shared workflows instead of manual releases."
         ]
       }
     ]

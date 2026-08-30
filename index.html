@@ -80,7 +80,7 @@
                     <span id="typewriter"></span><span class="cursor-blink"></span>
                 </p>
                 <p class="text-gray-400 text-lg mb-8 max-w-xl leading-relaxed">
-                    DevOps Engineer with 2+ years designing and operating cloud-native infrastructure across AWS, GCP, and Hetzner. Kubernetes, Terraform, and GitOps with ArgoCD — production stacks built from scratch.
+                    Two years designing and operating cloud-native infrastructure on GCP, AWS, and Hetzner. Kubernetes, Terraform, and GitOps with ArgoCD — production GKE and a Customer Data Platform (CDP) stack at Cleanstart.
                 </p>
                 <div class="flex flex-wrap gap-4">
                     <a href="#projects" class="inline-flex items-center gap-2 px-6 py-3 bg-[#00ff88] text-[#0a0a0f] font-mono font-semibold rounded-lg hover:shadow-[0_0_30px_rgba(0,255,136,0.5)] transition-all">
@@ -121,13 +121,16 @@
                 <h2 class="font-mono text-2xl md:text-3xl font-bold text-white mb-4">Building Infrastructure That Doesn't Break at 3AM</h2>
                 <div class="about-copy text-gray-400 leading-relaxed space-y-4 mb-8">
                     <p>
-                        I'm Dhruv Mistry, a DevOps Engineer in Ahmedabad, India. I graduated with a B.E. in Computer Science and Engineering from Gujarat Technological University (2020–2024) and have spent 2+ years designing and running cloud-native infrastructure across AWS, GCP, Azure, and Hetzner.
+                        I'm Dhruv Mistry, Associate DevOps Engineer at Cleanstart, based in Ahmedabad, India. I graduated with a B.E. in Computer Science and Engineering from Gujarat Technological University (2020–2024) and have spent two years designing and running cloud-native infrastructure on GCP, AWS, and Hetzner.
                     </p>
                     <p>
-                        I started as an AWS Engineer at Oneknotone, owning pipelines for an Unreal Engine product and writing Python and shell scripts that cut hours of weekly toil. At PearlThoughts I moved from intern to engineer, ran client infra on four clouds, and led an AWS → Hetzner migration with Terraform that dropped cloud cost by 30%. Now at Cleanstart I build production GKE from scratch — dedicated node pools, GitOps with ArgoCD, a unified Cloud Build pipeline, and a full CDP stack (ClickHouse, Kafka, Redis, MongoDB Atlas) with Workload Identity instead of static credentials.
+                        I started as an AWS Engineer at Oneknotone, owning pipelines for an Unreal Engine product and writing Python and Bash that cut about 5 hours of weekly toil. At PearlThoughts I moved from intern to engineer in July 2025 and led an AWS → Hetzner Kubernetes migration with Terraform that dropped that project's cloud cost by 30%. At Cleanstart I own production GKE for a Customer Data Platform (CDP) — ClickHouse, Kafka, Redis, MongoDB Atlas — plus Cloud Build, ArgoCD, Linkerd, and a Prometheus / Grafana / VictoriaMetrics stack. GCP Workload Identity replaced static service-account keys.
                     </p>
                     <p>
-                        Outside work I ship open source: KubePulse, a push-based multi-cluster Kubernetes dashboard, and mybash, a one-command Linux environment. I also maintain Arch and Hyprland setups and share Linux work on <a href="https://www.youtube.com/@LinuxMitra" target="_blank" rel="noopener noreferrer" class="text-[#00ff88] hover:underline">LinuxMitra</a>. I care about clean automation, least-privilege security, and infrastructure teams can actually trust.
+                        Outside work I build personal projects: KubePulse, a push-based Kubernetes dashboard, and mybash, a one-command Linux bash setup. I also maintain Arch and Hyprland setups and share Linux work on <a href="https://www.youtube.com/@LinuxMitra" target="_blank" rel="noopener noreferrer" class="text-[#00ff88] hover:underline">LinuxMitra</a>. I care about clean automation, least-privilege security, and infrastructure teams can actually trust.
+                    </p>
+                    <p>
+                        This site is static HTML on GitHub Pages. Pushes to <span class="font-mono text-gray-300">main</span> also build an nginx container via GitHub Actions and publish it to GHCR and Docker Hub.
                     </p>
                 </div>
                 <div class="grid grid-cols-3 gap-4">
@@ -136,8 +139,8 @@
                         <p class="stat-label text-gray-500 text-xs mt-1">Years Experience</p>
                     </div>
                     <div class="glass-card rounded-xl p-4 text-center stat-card reveal">
-                        <p class="stat-number font-mono text-2xl md:text-3xl font-bold text-[#00ff88]" data-target="8" data-suffix="+">0+</p>
-                        <p class="stat-label text-gray-500 text-xs mt-1">Open Source Projects</p>
+                        <p class="stat-number font-mono text-2xl md:text-3xl font-bold text-[#00ff88]" data-target="5" data-suffix="">0</p>
+                        <p class="stat-label text-gray-500 text-xs mt-1">Personal Projects</p>
                     </div>
                     <div class="glass-card rounded-xl p-4 text-center stat-card reveal">
                         <p class="stat-number font-mono text-2xl md:text-3xl font-bold text-[#00ff88]" data-target="3" data-suffix="">0</p>
@@ -207,7 +210,7 @@
     <!-- FOOTER -->
     <footer class="py-8 px-6 border-t border-[rgba(255,255,255,0.08)]">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <span class="text-gray-500 text-sm">© Copyright Dhruv 2026</span>
+            <span class="text-gray-500 text-sm">© Copyright Dhruv 2026 · GitHub Pages · nginx image on GHCR / Docker Hub</span>
             <div class="flex items-center gap-4 text-gray-500">
                 <a href="https://github.com/dhruvmistry2000" target="_blank" rel="noopener noreferrer" class="hover:text-[#00ff88] transition-colors" title="GitHub"><i class="fab fa-github"></i></a>
                 <a href="https://www.linkedin.com/in/dhruvmistry2000/" target="_blank" rel="noopener noreferrer" class="hover:text-[#00ff88] transition-colors" title="LinkedIn"><i class="fab fa-linkedin"></i></a>

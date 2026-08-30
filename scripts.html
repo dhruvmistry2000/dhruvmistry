@@ -27,7 +27,12 @@
 
     <main class="pt-28 pb-16 px-6 lg:px-12 max-w-7xl mx-auto relative z-[1]">
         <h1 class="font-mono text-3xl md:text-4xl font-bold text-white mb-2">Scripts</h1>
-        <p class="text-gray-400 text-sm max-w-2xl mb-2">Install helpers and dotfile bootstraps. Each card links to a readable copy of the source.</p>
+        <p class="text-gray-400 text-sm max-w-2xl mb-4">Personal install helpers and dotfile bootstraps. Each card links to a readable copy of the source.</p>
+        <div class="glass-card rounded-xl p-4 mb-10 max-w-3xl text-sm text-gray-300 leading-relaxed">
+            <p class="font-mono text-[#00ff88] text-xs uppercase tracking-widest mb-2">Review before you run</p>
+            <p class="mb-2"><code class="font-mono text-gray-200">curl | bash</code> executes remote code with no review. Download the script, read it, then run it locally:</p>
+            <pre class="font-mono text-xs text-gray-200 overflow-x-auto whitespace-pre-wrap">curl -sSL URL -o setup.sh &amp;&amp; less setup.sh &amp;&amp; bash setup.sh</pre>
+        </div>
         <div id="scripts-grid" class="scripts-grid"></div>
     </main>
 
@@ -41,12 +46,21 @@
             return div.innerHTML;
         }
 
+        function inspectCmd(curlCmd) {
+            if (!curlCmd) return '';
+            const piped = curlCmd.match(/^curl\s+\S+\s+(\S+)\s*\|\s*bash\b/);
+            if (piped) {
+                return `curl -sSL ${piped[1]} -o setup.sh && less setup.sh && bash setup.sh`;
+            }
+            return curlCmd;
+        }
+
         function copyCurlByIndex(index, btn) {
-            const cmd = loadedRoutes[index] && loadedRoutes[index].curl_cmd;
+            const cmd = inspectCmd(loadedRoutes[index] && loadedRoutes[index].curl_cmd);
             if (!cmd) return;
             navigator.clipboard.writeText(cmd).then(() => {
                 btn.textContent = 'Copied!';
-                setTimeout(() => { btn.textContent = 'Copy curl'; }, 2000);
+                setTimeout(() => { btn.textContent = 'Copy inspect command'; }, 2000);
             }).catch(() => {});
         }
 
@@ -79,7 +93,7 @@
       <p class="script-desc">${escapeHtml(r.description)}</p>
       ${r.type === 'bash' ? `
       <div class="script-curl">
-        <code>${escapeHtml(r.curl_cmd)}</code>
+        <code>${escapeHtml(inspectCmd(r.curl_cmd))}</code>
       </div>` : ''}
       <div class="script-card-actions">
         <a href="viewer.html?slug=${encodeURIComponent(r.slug)}" class="btn-outline">
@@ -87,7 +101,7 @@
         </a>
         ${r.type === 'bash' ? `
         <button type="button" class="btn-primary" data-curl-index="${i}">
-          Copy curl
+          Copy inspect command
         </button>` : ''}
       </div>
     </div>

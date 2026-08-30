@@ -1,3 +1,10 @@
-*.md
-.github/
+.git
+.github
+.gitignore
 .secrets
+*.md
+resume.md
+resume-print.html
+node_modules
+.cursor
+**/.DS_Store

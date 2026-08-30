@@ -1,5 +1,5 @@
         // Typewriter effect
-        const roles = ['DevOps Engineer', 'kubectl Enthusiast', 'Cloud Infrastructure Builder', 'GitOps & ArgoCD', 'Linux Tinkerer', 'Containerization Nerd', 'Open Source Contributor'];
+        const roles = ['Associate DevOps Engineer', 'kubectl Enthusiast', 'Cloud Infrastructure Builder', 'GitOps & ArgoCD', 'Linux Tinkerer', 'Containerization Nerd'];
         let roleIndex = 0;
         let charIndex = 0;
         let isDeleting = false;
@@ -83,7 +83,9 @@
                 <div class="p-5 flex flex-col">
                     <div class="flex flex-wrap items-center gap-2 mb-3">${badge}${tagsHtml}</div>
                     <h3 class="font-mono font-bold text-white text-lg mb-2">${escapeHtml(p.title)}</h3>
-                    <p class="text-gray-400 text-sm mb-4 leading-relaxed">${escapeHtml(p.description)}</p>
+                    ${Array.isArray(p.writeup) && p.writeup.length
+                        ? `<div class="mb-4">${p.writeup.map(para => `<p class="text-gray-400 text-sm mb-3 leading-relaxed">${escapeHtml(para)}</p>`).join('')}</div>`
+                        : `<p class="text-gray-400 text-sm mb-4 leading-relaxed">${escapeHtml(p.description)}</p>`}
                     ${projectLinksHtml(p)}
                 </div>
             </article>`;
@@ -111,11 +113,12 @@
             }
         }
 
-        const TECH_CATEGORY_ORDER = ['Cloud', 'Orchestration', 'IaC / CI', 'Languages', 'Data', 'Observability'];
+        const TECH_CATEGORY_ORDER = ['Cloud', 'Orchestration', 'IaC / CI', 'Systems', 'Languages', 'Data', 'Observability'];
         const TECH_CATEGORY_ICONS = {
             'Cloud': '☁️',
             'Orchestration': '☸️',
             'IaC / CI': '⚙️',
+            'Systems': '🖥️',
             'Languages': '💻',
             'Data': '🗄️',
             'Observability': '📡'

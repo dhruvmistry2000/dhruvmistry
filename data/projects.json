@@ -2,7 +2,11 @@
   {
     "id": "kubepulse",
     "title": "KubePulse",
-    "description": "Self-hosted, push-based Kubernetes monitoring. Agents send live CPU/memory metrics over HTTPS with no inbound ports. Multi-cluster (GKE, EKS, AKS), Helm-packaged agent, dashboard on Cloud Run.",
+    "description": "Self-hosted, push-based Kubernetes monitoring. Agents send live CPU/memory over HTTPS with no inbound ports. Helm-packaged agent; dashboard on Cloud Run. GKE/EKS/AKS are agent targets, not clusters I operate.",
+    "writeup": [
+      "Typical cluster monitoring scrapes inward (Prometheus, node ports, or a VPN). KubePulse is push-based instead: a Helm-packaged agent inside the cluster sends live CPU and memory over HTTPS to a central dashboard. Spoke clusters do not need inbound ports opened for the monitor.",
+      "The dashboard runs on Cloud Run and receives those pushed metrics. Agent images are published to Docker Hub and GHCR. GKE, EKS, and AKS appear as agent targets — not managed Kubernetes platforms I operate."
+    ],
     "image": "images/portfolio/Kubernetes2.webp",
     "tags": ["Python", "Helm", "Kubernetes", "Cloud Run"],
     "links": {
