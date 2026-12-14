@@ -2,7 +2,7 @@ FROM nginx:alpine
 
 WORKDIR /usr/share/nginx/html
 
-COPY index.html scripts.html viewer.html Dhruv.pdf ./
+COPY index.html scripts.html viewer.html 404.html Dhruv.pdf ./
 COPY css/ css/
 COPY js/ js/
 COPY data/ data/

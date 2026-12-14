@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting...</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0a0a0f; color: #e5e7eb; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+    a { color: #00ff88; }
+    .wrap { text-align: center; padding: 24px; }
+    .muted { color: #9ca3af; font-size: 14px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <p id="msg">Redirecting...</p>
+    <p class="muted"><a id="home-link" href="/">Go to home</a></p>
+  </div>
+  <script>
+    (function () {
+      var routes = {
+        "github": "https://github.com/dhruvmistry2000",
+        "linkedin": "https://www.linkedin.com/in/dhruvmistry2000/",
+        "youtube": "https://www.youtube.com/@LinuxMitra",
+        "instagram": "https://www.instagram.com/xx_itzdhruv_xx/",
+        "dockerhub": "https://hub.docker.com/u/dhruvmistry200",
+        "docker": "https://hub.docker.com/u/dhruvmistry200"
+      };
+
+      var path = window.location.pathname.replace(/\/+$/, "");
+      var parts = path.split("/");
+      var slug = (parts.pop() || "").toLowerCase();
+      var base = path.indexOf("/dhruvmistry") === 0 ? "/dhruvmistry/" : "/";
+      document.getElementById("home-link").setAttribute("href", base);
+
+      var target = routes[slug];
+      var msg = document.getElementById("msg");
+
+      if (target) {
+        msg.innerHTML = 'Redirecting to <a href="' + target + '">' + slug + "</a>...";
+        window.location.replace(target);
+        return;
+      }
+
+      document.title = "Page not found";
+      msg.textContent = "Page not found.";
+    })();
+  </script>
+</body>
+</html>
